@@ -1,0 +1,20 @@
+# Secrets
+aerodatabox_key.txt
+
+# Large data and model files (too big for GitHub)
+Data/flight_data_2024.csv
+model/*.joblib
+live_test/lookups_2024.pkl
+*.pkl
+
+# Downloaded weather cache (re-created by scripts/weatherapi.py)
+weather_cache/
+
+# Local / editor files
+project_backup_before_cleanup.ipynb
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+
+# Personal notes
+conversation/
