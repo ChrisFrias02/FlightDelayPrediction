@@ -1,0 +1,67 @@
+Predictions file: live_test/TEST2DATA/upcoming_test2_20261202_1754.csv
+Outcomes of all 667 predicted flights: {'arrived': 594, 'no arrival time': 49, 'cancelled': 20, 'not found': 4}
+
+======================================================================
+LIVE TEST RESULTS
+======================================================================
+Flights scored: 594   |   actually late: 87 (14.6%)
+Predictions correct: 421 of 594 (70.9%)
+Result types:
+result_type
+correct on time (true negative)    409
+false alarm (false positive)        98
+missed delay (false negative)       75
+caught delay (true positive)        12
+
+Average predicted chance of late: 32.4%
+Baseline 'always on time' accuracy: 85.4%
+
+ROC AUC (live):      0.473
+ROC AUC (test set):  0.742   -> difference -0.269
+Average precision:   0.140   (baseline = 0.146)
+
+Threshold table:
+ threshold  accuracy  late caught (recall)  precision    F1
+       0.3     0.419                 0.575      0.140 0.225
+       0.4     0.709                 0.138      0.109 0.122
+       0.5     0.842                 0.000      0.000 0.000
+       0.6     0.854                 0.000        NaN 0.000
+       0.7     0.854                 0.000        NaN 0.000
+
+Confusion matrix at threshold 0.4:
+                     predicted on time   predicted late
+  actually on time                 409               98
+  actually late                     75               12
+
+By airport group:
+   group  flights  actual late %  predicted late %  ROC AUC  recall  accuracy
+    busy      465           17.0              13.1    0.514   0.127     0.742
+not_busy      129            6.2              38.0    0.345   0.250     0.589
+
+By origin airport:
+                 flights  actual_late_pct  avg_pred  avg_delay_min
+group    origin                                                   
+busy     PHX          23            0.609     0.334         50.435
+         LAX          30            0.267     0.285          9.433
+         DFW          54            0.222     0.387          4.500
+         DEN          60            0.183     0.273          3.983
+         LAS          23            0.174     0.285          5.174
+         MCO          23            0.174     0.353         -9.174
+not_busy SYR          13            0.154     0.262         -8.923
+         EYW          14            0.143     0.377        -20.071
+busy     ORD          63            0.127     0.331         -3.270
+not_busy STT           8            0.125     0.330        -24.375
+         FAR           8            0.125     0.291        -16.875
+busy     SEA          27            0.111     0.330          1.111
+         ATL          70            0.100     0.278         -1.186
+         CLT          40            0.100     0.358         -1.550
+         LGA          32            0.094     0.279         -8.688
+not_busy FSD          11            0.091     0.322        -23.364
+         AVL          12            0.083     0.406        -24.083
+busy     BOS          20            0.050     0.308        -14.050
+not_busy KOA          15            0.000     0.282        -15.667
+         LIH           8            0.000     0.336        -28.625
+         MSN          20            0.000     0.442        -28.350
+         SFB           1            0.000     0.521        -14.000
+         ECP          11            0.000     0.414        -17.818
+         TLH           8            0.000     0.383        -22.875
