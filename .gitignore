@@ -18,3 +18,7 @@ __pycache__/
 
 # Personal notes
 conversation/
+
+# React dashboard (re-created with npm install)
+webapp/frontend/node_modules/
+

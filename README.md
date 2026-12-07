@@ -13,6 +13,8 @@ Predict, **before a flight leaves**, whether it will arrive **15 or more minutes
 | `scripts/score_results.py` | Live test step 2: after the flights land, compare predictions with what happened |
 | `live_test/TEST1DATA`, `live_test/TEST2DATA` | Saved predictions, scored results and reports for each live test |
 | `Data/flight_data_2024_sample.csv` | Small sample of the flight data |
+| `webapp/server.py` | Python (Flask) backend for the dashboard: reads the model and live-test files, runs the predict / score scripts |
+| `webapp/frontend/src` | React dashboard, organized by atomic design: `components/atoms`, `molecules`, `organisms`, `templates`, then `pages/Dashboard.jsx` |
 
 ## Not included (too large or private)
 
@@ -35,3 +37,12 @@ python3 scripts/score_results.py                         # step 2: after the fli
 ```
 
 The AeroDataBox free plan has a monthly unit limit, and each run uses units, so check your balance first.
+
+## Running the dashboard
+
+Needs Node.js 18+ and Python 3 with Flask.
+
+```bash
+npm --prefix webapp/frontend install   # first time only
+npm run dev                            # opens http://localhost:3000 (also starts the Python backend on port 5050)
+```

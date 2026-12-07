@@ -302,8 +302,11 @@ def main():
         print(f"\nNOTE: {args.model} not found, so the CSV has features but NO predictions.\n"
               "Export the model from the notebook first (see the export cell), then rerun.")
 
-    os.makedirs(LIVE_DIR, exist_ok=True)
-    path = os.path.join(LIVE_DIR, f"upcoming_test{next_test_number()}_{now:%Y%m%d_%H%M}.csv")
+    # Each test gets its own folder, e.g. live_test/TEST4DATA/ (scoring saves its results there too)
+    n = next_test_number()
+    test_dir = os.path.join(LIVE_DIR, f"TEST{n}DATA")
+    os.makedirs(test_dir, exist_ok=True)
+    path = os.path.join(test_dir, f"upcoming_test{n}_{now:%Y%m%d_%H%M}.csv")
     out.to_csv(path, index=False)
     print(f"\nSaved {len(out)} flights to {path}")
     print(f"API calls this run: {aerodatabox.calls_made} (= {aerodatabox.calls_made * aerodatabox.UNITS_PER_CALL} "
